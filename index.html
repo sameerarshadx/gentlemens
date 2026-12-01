@@ -164,6 +164,16 @@ header.hide{transform:translateY(-110%)}
 .crew .who .disp{font-size:clamp(54px,6vw,110px);height:1em;overflow:hidden;display:block}
 .crew .who .disp span{display:block;transition:transform .7s var(--ease)}
 .crew .who a.h{color:var(--y);text-decoration:none;font-weight:600;font-size:16px}
+/* phones: crew is a normal section you swipe sideways (no scroll-pinning) */
+.crew.swipe{height:auto}
+.crew.swipe .pin{position:relative;height:100svh;min-height:620px;max-height:900px}
+.crew.swipe .stage3d{touch-action:pan-y;cursor:grab}
+.crew.swipe .stage3d.drag{cursor:grabbing}
+.swipehint{display:none;align-items:center;gap:10px;margin-top:12px;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--soft-k)}
+.swipehint b{display:inline-block;color:var(--y);font-weight:700;animation:nudge 1.8s var(--ease) infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.crew.swipe .swipehint{display:inline-flex}
+.crew.swipe .swipehint.gone{opacity:0;transition:opacity .5s}
 .crew .ctrl{display:flex;gap:10px;align-items:center}
 .arrow{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line-k);display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,border-color .3s}
 .arrow:hover{background:var(--y);color:var(--k);border-color:var(--y)}
@@ -338,7 +348,7 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:20
   <section class="crew" id="crew">
     <div class="pin">
       <div class="top">
-        <div><span class="kick">The team</span><h2 class="disp" style="margin-top:16px">The <span class="it y">crew.</span></h2></div>
+        <div><span class="kick">The team</span><h2 class="disp" style="margin-top:16px">The <span class="it y">crew.</span></h2><span class="swipehint" id="swipeHint">Swipe to meet the team <b>→</b></span></div>
         <span class="hint">Scroll to turn<br>tap a barber to book</span>
       </div>
       <div class="stage3d"><div class="ring" id="ring"></div></div>
@@ -487,19 +497,44 @@ const ring=$("ring"),NB=BARBERS.length,STEP=360/NB;
 const CW=isMob?Math.min(250,innerWidth*.62):300;
 const RAD=Math.round((CW/2)/Math.tan(Math.PI/NB))+(isMob?70:140);
 ring.style.setProperty("--cw",CW+"px");
-ring.innerHTML=BARBERS.map((b,i)=>`<div class="card" data-i="${i}" style="transform:rotateY(${i*STEP}deg) translateZ(${RAD}px)" role="button" tabindex="0" aria-label="Book with ${b.n}"><img src="${IMG+b.img}" alt="${b.n}, barber at Gentlemen's Barbers" loading="lazy" decoding="async"><i class="dim"></i><span class="ix">0${i+1}</span><span class="nm">${b.n}</span></div>`).join("");
+ring.innerHTML=BARBERS.map((b,i)=>`<div class="card" data-i="${i}" style="transform:rotateY(${i*STEP}deg) translateZ(${RAD}px)" role="button" tabindex="0" aria-label="Book with ${b.n}"><img src="${IMG+b.img}" alt="${b.n}, barber at Gentlemen's Barbers" decoding="async"><i class="dim"></i><span class="ix">0${i+1}</span><span class="nm">${b.n}</span></div>`).join("");
 $("cdots").innerHTML=BARBERS.map(()=>"<i></i>").join("");
 const cards=[...ring.children],cdots=[...$("cdots").children];
+cdots.forEach((d,i)=>{d.style.cursor="pointer";d.addEventListener("click",()=>SWIPE?goCard(i):crewTo(i))});
 let active=-1;
 function setActive(i){if(i===active)return;active=i;const b=BARBERS[i];
   $("whoName").textContent=b.n;$("whoName").animate([{transform:"translateY(100%)"},{transform:"none"}],{duration:600,easing:"cubic-bezier(.16,1,.3,1)"});
   $("whoIg").textContent="@"+b.ig;$("whoIg").href="https://www.instagram.com/"+b.ig+"/";
   $("whoBook").href=b.book;$("whoBook").innerHTML=`Book in with ${b.n} <span class="ar">→</span>`;
   cards.forEach((c,j)=>c.classList.toggle("on",j===i));cdots.forEach((d,j)=>d.classList.toggle("on",j===i));}
+/* phones (touch or narrow screens): swipe left/right instead of scrolling down */
+const SWIPE=touch||isMob;
+const crewSec=$("crew");if(SWIPE)crewSec.classList.add("swipe");
+let pos=0,target=0,anim=false;            // pos = continuous card index (wraps round the ring)
+const mod=(n,m)=>((n%m)+m)%m;
+function renderRing(){const ang=-pos*STEP;ring.style.transform=`translate3d(0,0,${-RAD}px) rotateY(${ang.toFixed(2)}deg)`;
+  cards.forEach((c,i)=>{const rel=mod(i*STEP+ang+180,360)-180,f=Math.max(0,Math.cos(rel*Math.PI/180));c.style.opacity=(.3+.7*f).toFixed(3);c.querySelector(".dim").style.opacity=((1-f)*.55).toFixed(3)});
+  setActive(mod(Math.round(pos),NB));}
+function spin(){anim=true;const d=target-pos;pos+=d*.16;if(Math.abs(d)<.0015){pos=target;anim=false;renderRing();return}renderRing();requestAnimationFrame(spin)}
+function goCard(i){if(SWIPE){const cur=Math.round(target);let d=mod(i-mod(cur,NB),NB);if(d>NB/2)d-=NB;target=cur+d;if(!anim)spin()}else crewTo(i)}
 function crewTo(i){const s=$("crew"),top=s.offsetTop,len=s.offsetHeight-VH;const y=top+len*(i/(NB-1));lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:"smooth"})}
-cards.forEach(c=>{const go=()=>{const i=+c.dataset.i;if(i===active)window.open(BARBERS[i].book,"_blank","noopener");else crewTo(i)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
-$("prev").addEventListener("click",()=>crewTo(Math.max(0,active-1)));
-$("next").addEventListener("click",()=>crewTo(Math.min(NB-1,active+1)));
+let dragged=false;
+if(SWIPE){
+  const st=crewSec.querySelector(".stage3d"),hint=$("swipeHint");let sx=0,sy=0,sp=0,lx=0,lt=0,vx=0,dragging=false,axis=null,pid=null;
+  const PX=Math.max(220,CW*1.15);          // px of finger travel per card
+  st.addEventListener("pointerdown",e=>{pid=e.pointerId;sx=lx=e.clientX;sy=e.clientY;sp=pos;lt=performance.now();vx=0;dragging=true;axis=null;dragged=false;anim=false;target=pos});
+  st.addEventListener("pointermove",e=>{if(!dragging||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!axis){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;axis=Math.abs(dx)>Math.abs(dy)?"x":"y";if(axis==="x"){st.setPointerCapture(pid);st.classList.add("drag")}}
+    if(axis!=="x")return;dragged=true;const t=performance.now();vx=(e.clientX-lx)/Math.max(1,t-lt);lx=e.clientX;lt=t;pos=sp-dx/PX;target=pos;renderRing();hint&&hint.classList.add("gone")});
+  const end=e=>{if(!dragging)return;dragging=false;st.classList.remove("drag");if(axis==="x"){const moved=pos-sp,base=Math.round(sp);let step=0;if(Math.abs(moved)>.15||Math.abs(vx)>.35)step=(Math.abs(vx)>.35?-Math.sign(vx):Math.sign(moved));target=base+step;if(!anim)spin()}axis=null};
+  st.addEventListener("pointerup",end);st.addEventListener("pointercancel",end);
+  // trackpad / horizontal wheel
+  let wt=0;st.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const t=performance.now();if(t-wt<380)return;wt=t;goCard(mod(Math.round(target),NB)+(e.deltaX>0?1:-1))},{passive:false});
+  renderRing();
+}
+cards.forEach(c=>{const go=()=>{if(dragged){dragged=false;return}const i=+c.dataset.i;if(i===active)window.open(BARBERS[i].book,"_blank","noopener");else goCard(i)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+$("prev").addEventListener("click",()=>SWIPE?goCard(mod(active-1,NB)):crewTo(Math.max(0,active-1)));
+$("next").addEventListener("click",()=>SWIPE?goCard(mod(active+1,NB)):crewTo(Math.min(NB-1,active+1)));
 
 /* scroll-driven everything: batched into one animation frame, measure once, only touch what is on screen */
 const hdr=$("hdr"),tr1=$("tr1"),tr2=$("tr2"),rvEl=$("reveal"),frame=$("frame"),heroImg=$("heroImg"),svEl=$("services"),big1=$("big1"),crEl=$("crew");
@@ -523,7 +558,7 @@ function update(){
     const lit=Math.round(Math.max(0,(rp-.45)/.4)*words.length);if(lit!==lastLit){words.forEach((w,i)=>w.classList.toggle("lit",i<lit));lastLit=lit}
   }
   const svT=geo.svTop-y;if(svT<VH&&svT>-geo.svH)big1.style.transform=`translate3d(${(svT*.35-80).toFixed(1)}px,0,0)`;
-  if(y>geo.crTop-VH&&y<geo.crTop+geo.crLen+VH){
+  if(!SWIPE&&y>geo.crTop-VH&&y<geo.crTop+geo.crLen+VH){
     const cp=Math.min(1,Math.max(0,(y-geo.crTop)/geo.crLen));
     const raw=cp*(NB-1),ci=Math.floor(raw),fr=raw-ci,sm=Math.min(1,Math.max(0,(fr-.3)/.4)),snap=Math.min(NB-1,ci+sm*sm*(3-2*sm));
     const ang=-snap*STEP,rt=`translate3d(0,0,${-RAD}px) rotateY(${ang.toFixed(2)}deg)`;
