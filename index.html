@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Gentlemen's Barbers — Portlaoise</title>
+<meta name="description" content="Gentlemen's Barbers, 3 Pepper's Lane, Portlaoise. Five barbers. See their work, pick your barber and book straight in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+<style>
+:root{
+  --y:#FFD400;
+  --y2:#FFE34D;
+  --k:#0A0A0A;
+  --k2:#141414;
+  --w:#F7F5F0;
+  --soft-k:rgba(247,245,240,.6);
+  --line-k:rgba(247,245,240,.14);
+  --soft-w:rgba(10,10,10,.6);
+  --line-w:rgba(10,10,10,.14);
+  --disp:"Anton", Impact, sans-serif;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Inter Tight", system-ui, sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--k);color:var(--w);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+::selection{background:var(--y);color:var(--k)}
+img{display:block;max-width:100%}
+.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:-.005em}
+.it{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em;font-weight:400}
+.y{color:var(--y)}
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.kick::before{content:"";width:9px;height:9px;background:var(--y);border-radius:50%}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}
+.ln>span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease);transition-delay:calc(var(--d,0)*80ms)}
+.fade{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--d,0)*80ms + 200ms)}
+.in .ln>span{transform:none}
+.in .fade,.in.fade{opacity:1;transform:none}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--y);pointer-events:none;z-index:300;transform:translate(-50%,-50%);transition:width .35s var(--ease),height .35s var(--ease),background .3s;mix-blend-mode:difference}
+.cur.big{width:70px;height:70px}
+@media (hover:none){.cur{display:none}}
+
+/* loader */
+.loader{position:fixed;inset:0;z-index:250;background:var(--y);color:var(--k);display:flex;flex-direction:column;justify-content:space-between;padding:4vw;transition:transform 1.1s var(--ease)}
+.loader.out{transform:translateY(-100%)}
+.loader .top{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+.loader .n{font-family:var(--disp);font-size:clamp(120px,24vw,380px);line-height:.8}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 3.4vw;transition:background .4s,padding .4s,transform .5s var(--ease)}
+header.solid{background:rgba(10,10,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:12px 3.4vw}
+header.hide{transform:translateY(-110%)}
+.logo img{height:40px;width:auto}
+.nav{display:flex;gap:6px;align-items:center}
+.nav a.l{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;position:relative}
+.nav a.l::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;background:var(--y);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav a.l:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:15px 24px;border-radius:99px;background:var(--y);color:var(--k);transition:background .3s,color .3s;white-space:nowrap;will-change:transform}
+.btn:hover{background:var(--w)}
+.btn.k{background:var(--k);color:var(--w)}
+.btn.k:hover{background:var(--y);color:var(--k)}
+.btn.line{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.line:hover{background:var(--y);border-color:var(--y);color:var(--k)}
+.btn .ar{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .ar{transform:translateX(4px) rotate(-45deg)}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft-k);margin-right:8px}
+.open i{width:7px;height:7px;border-radius:50%;background:#666}
+.open i.on{background:var(--y);box-shadow:0 0 0 4px rgba(255,212,0,.2)}
+
+/* HERO */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(70% 70% at 70% 45%,#1d1a0c 0%,var(--k) 70%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hero .txt{position:absolute;left:3.4vw;bottom:9vh;z-index:3;max-width:60vw}
+.hero h1{font-size:clamp(78px,12.4vw,236px)}
+.hero h1 .it{font-size:1.04em;color:var(--y);display:inline-block;margin-left:.06em}
+.hero .sub{display:flex;gap:28px;align-items:center;margin-top:34px;flex-wrap:wrap}
+.hero .sub p{max-width:300px;font-size:16px;line-height:1.55;color:var(--soft-k)}
+.hero .meta{position:absolute;right:3.4vw;bottom:9vh;z-index:3;text-align:right;font-size:13px;line-height:1.7;color:var(--soft-k)}
+.hero .meta b{color:var(--w);font-weight:600;display:block}
+.hero .meta a{color:var(--y);text-decoration:none;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.hero .tag{position:absolute;left:3.4vw;top:16vh;z-index:3}
+.hero .side{position:absolute;right:3.4vw;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;z-index:3;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--soft-k)}
+
+/* STRIPS */
+.strips{position:relative;height:200px;overflow:hidden;background:var(--k);margin-top:-40px;z-index:4}
+.strip{position:absolute;left:-5%;width:110%;padding:20px 0;overflow:hidden;white-space:nowrap}
+.strip .tr{display:inline-flex;will-change:transform}
+.strip span{font-family:var(--disp);font-size:clamp(32px,3.6vw,56px);text-transform:uppercase;padding-right:42px;line-height:1}
+.strip span i{display:inline-block;width:.38em;height:.38em;border-radius:50%;margin-left:42px;vertical-align:.15em;background:currentColor}
+.s1{top:30px;background:var(--y);color:var(--k);transform:rotate(-3deg)}
+.s2{top:100px;background:var(--w);color:var(--k);transform:rotate(2.4deg)}
+
+/* REVEAL */
+.reveal{position:relative;height:260vh;background:var(--k)}
+.reveal .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.reveal .frame{position:absolute;inset:0;clip-path:inset(22% 30% 22% 30% round 28px);will-change:clip-path}
+.reveal .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);will-change:transform;filter:contrast(1.05) saturate(.95)}
+.reveal .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.35),rgba(10,10,10,.1) 40%,rgba(10,10,10,.8));opacity:var(--o,0)}
+.reveal .words{position:relative;z-index:2;text-align:center;pointer-events:none}
+.reveal .words .disp{font-size:clamp(60px,9vw,170px)}
+.reveal .words .w{display:inline-block;opacity:.12;transition:opacity .4s}
+.reveal .words .w.lit{opacity:1}
+.reveal .cap{position:absolute;left:3.4vw;bottom:6vh;z-index:2;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft-k)}
+
+/* STEPS */
+.steps{background:var(--w);color:var(--k);padding:150px 3.4vw 140px}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:70px}
+.head h2{font-size:clamp(64px,8.6vw,164px)}
+.head p{justify-self:end;max-width:380px;font-size:17px;line-height:1.6}
+.steps .head p{color:var(--soft-w)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;perspective:1200px}
+.c3{position:relative;background:var(--k);color:var(--w);border-radius:28px;padding:34px;min-height:420px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--ease),box-shadow .6s;text-decoration:none}
+.c3:hover{box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.c3 .num{font-family:var(--disp);font-size:150px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--y);transform:translateZ(40px)}
+.c3 h3{font-family:var(--disp);font-weight:400;font-size:44px;text-transform:uppercase;line-height:.95;transform:translateZ(30px)}
+.c3 p{color:var(--soft-k);margin-top:12px;font-size:16px;line-height:1.5;transform:translateZ(20px)}
+.c3 .go{position:absolute;right:28px;top:28px;width:52px;height:52px;border-radius:50%;background:var(--y);color:var(--k);display:grid;place-items:center;font-size:20px;font-weight:700;transform:translateZ(50px) rotate(-45deg);transition:transform .5s var(--ease)}
+.c3:hover .go{transform:translateZ(50px) rotate(0)}
+.c3.yel{background:var(--y);color:var(--k)}
+.c3.yel .num{-webkit-text-stroke-color:var(--k)}
+.c3.yel p{color:var(--soft-w)}
+.c3.yel .go{background:var(--k);color:var(--y)}
+
+/* SERVICES */
+.svc{background:var(--y);color:var(--k);padding:140px 0 150px;overflow:hidden}
+.svc .big{font-family:var(--disp);text-transform:uppercase;font-size:clamp(110px,17vw,320px);line-height:.85;white-space:nowrap;will-change:transform}
+.svc .big .it{font-size:1.02em}
+.svc .big .o{color:transparent;-webkit-text-stroke:2px var(--k)}
+.svc .row{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:70px 3.4vw 0;align-items:end}
+.svc .row p{font-size:clamp(22px,2vw,30px);line-height:1.35;max-width:560px;font-weight:500}
+.svc .row .r{justify-self:end;display:flex;gap:10px;flex-wrap:wrap}
+.svc .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:70px 3.4vw 0;border-top:2px solid var(--k)}
+.svc .stat{padding:28px 0 0}
+.svc .stat b{font-family:var(--disp);font-weight:400;font-size:clamp(64px,7vw,120px);line-height:.9;display:block}
+.svc .stat span{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* CREW (3D ring) */
+.crew{position:relative;height:420vh;background:var(--k)}
+.crew .pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.crew .top{position:absolute;left:3.4vw;right:3.4vw;top:13vh;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
+.crew .top h2{font-size:clamp(56px,7vw,130px)}
+.crew .top .hint{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft-k);text-align:right;margin-top:14px}
+.stage3d{position:absolute;left:0;right:0;top:50%;height:min(520px,60vh);transform:translateY(-38%);perspective:1600px;perspective-origin:50% 40%}
+.ring{position:absolute;left:50%;top:0;width:0;height:100%;transform-style:preserve-3d;will-change:transform}
+.card{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:100%;border-radius:26px;overflow:hidden;background:#222;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 45%,rgba(10,10,10,.85));pointer-events:none}
+.card .nm{position:absolute;left:22px;bottom:20px;z-index:2;font-family:var(--disp);font-size:46px;line-height:1;text-transform:uppercase}
+.card .ix{position:absolute;right:20px;top:18px;z-index:2;font-family:var(--disp);font-size:20px;color:var(--y)}
+.card.on img{transform:scale(1.06)}
+.card.on{outline:3px solid var(--y);outline-offset:-3px}
+.crew .info{position:absolute;left:3.4vw;right:3.4vw;bottom:7vh;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.crew .who{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap}
+.crew .who .disp{font-size:clamp(54px,6vw,110px);height:1em;overflow:hidden;display:block}
+.crew .who .disp span{display:block;transition:transform .7s var(--ease)}
+.crew .who a.h{color:var(--y);text-decoration:none;font-weight:600;font-size:16px}
+.crew .ctrl{display:flex;gap:10px;align-items:center}
+.arrow{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line-k);display:grid;place-items:center;font-size:20px;transition:background .3s,color .3s,border-color .3s}
+.arrow:hover{background:var(--y);color:var(--k);border-color:var(--y)}
+.dots{display:flex;gap:8px;margin-right:12px}
+.dots i{width:8px;height:8px;border-radius:99px;background:var(--line-k);transition:width .4s var(--ease),background .3s}
+.dots i.on{width:28px;background:var(--y)}
+
+/* VISIT */
+.visit{background:var(--k);padding:150px 3.4vw 120px;border-top:1px solid var(--line-k)}
+.vgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:start}
+.visit h2{font-size:clamp(64px,8.4vw,164px)}
+.addr{font-family:var(--disp);font-size:clamp(34px,3.4vw,56px);text-transform:uppercase;line-height:1;margin-top:36px}
+.visit .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.g{display:inline-flex;align-items:center;gap:14px;margin-top:40px;padding:16px 22px;border:1.5px solid var(--line-k);border-radius:20px;text-decoration:none;transition:border-color .3s}
+.g:hover{border-color:var(--y)}
+.g b{font-family:var(--disp);font-weight:400;font-size:44px;line-height:1;color:var(--y)}
+.g span{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+.hours{background:var(--y);color:var(--k);border-radius:30px;padding:38px}
+.hours h3{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.hours li{list-style:none;display:flex;justify-content:space-between;padding:16px 0;border-bottom:1.5px solid rgba(10,10,10,.14);font-weight:600;font-size:17px}
+.hours li span:last-child{font-family:var(--disp);font-weight:400;font-size:24px}
+.hours li.today{position:relative}
+.hours li.today span:first-child::after{content:"Today";margin-left:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--k);color:var(--y);padding:4px 9px;border-radius:99px;vertical-align:2px}
+.hours li.closed{opacity:.45}
+.hours .note{font-size:14px;line-height:1.55;margin-top:20px;color:rgba(10,10,10,.7)}
+.hours .live{margin-top:18px;font-family:var(--serif);font-style:italic;font-size:30px}
+.map{margin-top:80px;border-radius:30px;overflow:hidden;height:440px;position:relative;border:1px solid var(--line-k)}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+.map .pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.map .pin b{background:var(--y);color:var(--k);font-family:var(--disp);font-weight:400;font-size:22px;text-transform:uppercase;padding:10px 16px;border-radius:12px;white-space:nowrap}
+.map .pin i{width:2px;height:28px;background:var(--y)}
+.map .pin u{width:16px;height:16px;border-radius:50%;background:var(--y);box-shadow:0 0 0 10px rgba(255,212,0,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 18px rgba(255,212,0,0)}}
+
+/* FAQ */
+.faq{background:var(--w);color:var(--k);padding:150px 3.4vw}
+.faq .head p{color:var(--soft-w)}
+.q{border-top:2px solid var(--k)}
+.q:last-child{border-bottom:2px solid var(--k)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0;text-align:left;font-family:var(--disp);font-size:clamp(28px,3vw,50px);text-transform:uppercase;line-height:1}
+.q .pm{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:var(--k);color:var(--y);display:grid;place-items:center;font-family:var(--sans);font-size:24px;transition:transform .5s var(--ease),background .3s}
+.q.on .pm{transform:rotate(45deg);background:var(--y);color:var(--k)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.q.on .a{grid-template-rows:1fr}
+.q .a>div{overflow:hidden}
+.q .a p{padding:0 0 30px;max-width:680px;font-size:18px;line-height:1.6;color:var(--soft-w)}
+
+/* CTA */
+.cta{background:var(--y);color:var(--k);padding:150px 3.4vw;text-align:center;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(76px,13vw,250px)}
+.cta p{max-width:560px;margin:34px auto 0;font-size:18px;line-height:1.6;font-weight:500}
+.cta .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+
+footer{background:var(--k);padding:90px 3.4vw 30px;display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center}
+.badge{width:180px;height:180px;perspective:800px}
+.badge img{width:100%;height:100%;animation:spinY 9s linear infinite}
+@keyframes spinY{to{transform:rotateY(360deg)}}
+footer .fr{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+footer .big{font-family:var(--disp);text-transform:uppercase;font-size:clamp(48px,6vw,110px);line-height:.9}
+footer .big .it{color:var(--y)}
+footer .links{display:flex;flex-direction:column;gap:10px;text-align:right;font-size:14px}
+footer .links a{text-decoration:none;color:var(--soft-k);transition:color .3s}
+footer .links a:hover{color:var(--y)}
+footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;padding-top:24px;border-top:1px solid var(--line-k);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft-k);flex-wrap:wrap}
+
+@media (max-width:900px){
+  .nav a.l,.open{display:none}
+  .hero .txt{max-width:none;right:3.4vw;bottom:12vh}
+  .hero h1{font-size:clamp(68px,20vw,120px)}
+  .hero .meta,.hero .side{display:none}
+  .hero .tag{top:13vh}
+  .head,.vgrid,.svc .row{grid-template-columns:1fr}
+  .head p,.svc .row .r{justify-self:start}
+  .cards3{grid-template-columns:1fr}
+  .c3{min-height:300px}
+  .c3 .num{font-size:110px}
+  .svc .stats{grid-template-columns:1fr}
+  .crew{height:380vh}
+  .crew .top{top:11vh}
+  .crew .top .hint{display:none}
+  .stage3d{height:min(420px,52vh);transform:translateY(-44%);perspective:1100px}
+  .crew .info{flex-direction:column;align-items:flex-start;bottom:5vh}
+  .crew .who{gap:4px 16px}
+  .crew .ctrl{flex-wrap:wrap;width:100%}
+  .crew .ctrl .dots{flex:1}
+  #whoBook{flex:1 1 100%;justify-content:center}
+  .card .nm{display:none}
+  .stage3d{height:min(380px,46vh);transform:translateY(-52%)}
+  .hero .tag{display:none}
+  .crew .who .disp{font-size:clamp(44px,13vw,70px)}
+  .map{height:320px;margin-top:60px}
+  footer{grid-template-columns:1fr}
+  .badge{width:120px;height:120px}
+  footer .links{text-align:left}
+  .strips{height:160px}
+  .s2{top:84px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ln>span,.fade{transition:none!important;transform:none!important;opacity:1!important}
+  .badge img,.map .pin u{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+
+<div class="loader" id="loader">
+  <div class="top"><span>Gentlemen's Barbers</span><span>Portlaoise</span></div>
+  <div class="n" id="ln">00</div>
+</div>
+
+<header id="hdr">
+  <a href="#top" class="logo" aria-label="Gentlemen's Barbers home"><img src="images/navbar.webp" alt="Gentlemen's Barbers"></a>
+  <nav class="nav" aria-label="Main">
+    <a class="l" href="#crew">The crew</a><a class="l" href="#services">Services</a><a class="l" href="#visit">Visit</a>
+    <span class="open"><i id="dot"></i><span id="openTxt">—</span></span>
+    <a class="btn" href="#crew" data-mag>Book a barber <span class="ar">→</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO with 3D badge -->
+  <section class="hero" id="hero">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <span class="kick tag fade">Portlaoise barbers</span>
+    <div class="txt">
+      <h1 class="disp"><span class="ln"><span>The haircut</span></span><span class="ln" style="--d:1"><span>you <span class="it">deserve.</span></span></span></h1>
+      <div class="sub fade" style="--d:3"><p>The crew. See their work. Get booked. Five barbers on Pepper's Lane, one chair waiting for you.</p><a class="btn" href="#crew" data-mag>Meet the team <span class="ar">→</span></a></div>
+    </div>
+    <div class="meta fade" style="--d:4"><b>3 Pepper's Ln, Portlaoise</b>R32 F9PK<br><a href="https://www.google.com/maps/dir/?api=1&destination=R32F9PK" target="_blank" rel="noopener">Get directions ↗</a></div>
+    <span class="side">Est. on Pepper's Lane · Co. Laois</span>
+  </section>
+
+  <div class="strips" aria-hidden="true">
+    <div class="strip s1"><div class="tr" id="tr1"></div></div>
+    <div class="strip s2"><div class="tr" id="tr2"></div></div>
+  </div>
+
+  <!-- TEAM PHOTO REVEAL -->
+  <section class="reveal" id="reveal">
+    <div class="pin">
+      <div class="frame" id="frame"><img id="heroImg" src="hero.jpg" alt="The Gentlemen's Barbers team at work in the shop"></div>
+      <div class="words"><h2 class="disp" id="rwords">The crew. <span class="it y">See their work.</span> Get booked.</h2></div>
+      <span class="cap">Inside the shop · 3 Pepper's Lane</span>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps" id="how">
+    <div class="head rv">
+      <h2 class="disp"><span class="ln"><span>Three steps</span></span><span class="ln" style="--d:1"><span>to <span class="it">sharp.</span></span></span></h2>
+      <p class="fade" style="--d:2">No phone tag, no confusion. Have a look at the work, pick the barber whose style you like and book straight in with them.</p>
+    </div>
+    <div class="cards3">
+      <a class="c3 rv fade" href="#crew" data-tilt><span class="go">→</span><span class="num">01</span><div><h3>Check<br>the work</h3><p>Latest cuts, straight from the chair. Every barber's Instagram is one tap away.</p></div></a>
+      <a class="c3 yel rv fade" href="#crew" data-tilt style="--d:1"><span class="go">→</span><span class="num">02</span><div><h3>Pick your<br>barber</h3><p>Go with any style of your choice. Five barbers, five different specialities.</p></div></a>
+      <a class="c3 rv fade" href="#crew" data-tilt style="--d:2"><span class="go">→</span><span class="num">03</span><div><h3>Get in<br>the chair</h3><p>Book direct with your barber, on their own booking page, in a couple of taps.</p></div></a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="svc" id="services">
+    <div class="big" id="big1">All you need <span class="it">in the</span> <span class="o">one spot</span> · All you need</div>
+    <div class="row rv">
+      <p class="fade">Five skilled barbers, ready for everything from everyday walk-ins to tailored appointments.</p>
+      <div class="r fade" style="--d:1"><a class="btn k" href="#crew" data-mag>Meet the team <span class="ar">→</span></a><a class="btn line" href="tel:+353578678821">Call the shop</a></div>
+    </div>
+    <div class="stats rv">
+      <div class="stat fade"><b data-count="5">0</b><span>Barbers in the shop</span></div>
+      <div class="stat fade" style="--d:1"><b data-count="4.7" data-dec="1">0</b><span>Google rating</span></div>
+      <div class="stat fade" style="--d:2"><b data-count="5">0</b><span>Days open a week</span></div>
+    </div>
+  </section>
+
+  <!-- THE CREW: 3D ring -->
+  <section class="crew" id="crew">
+    <div class="pin">
+      <div class="top">
+        <div><span class="kick">The team</span><h2 class="disp" style="margin-top:16px">The <span class="it y">crew.</span></h2></div>
+        <span class="hint">Scroll to turn<br>tap a barber to book</span>
+      </div>
+      <div class="stage3d"><div class="ring" id="ring"></div></div>
+      <div class="info">
+        <div class="who"><span class="disp"><span id="whoName">Kevin</span></span><a class="h" id="whoIg" href="#" target="_blank" rel="noopener">@kevzdabarber</a></div>
+        <div class="ctrl">
+          <div class="dots" id="cdots"></div>
+          <button class="arrow" id="prev" aria-label="Previous barber">←</button>
+          <button class="arrow" id="next" aria-label="Next barber">→</button>
+          <a class="btn" id="whoBook" href="#" target="_blank" rel="noopener" data-mag>Book in with Kevin <span class="ar">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="vgrid">
+      <div class="rv">
+        <span class="kick fade">Find the shop</span>
+        <h2 class="disp" style="margin-top:18px"><span class="ln"><span>Where to</span></span><span class="ln" style="--d:1"><span>find <span class="it y">us.</span></span></span></h2>
+        <p class="addr fade" style="--d:2">3 Pepper's Ln<br>Portlaoise, Co. Laois<br><span class="y">R32 F9PK</span></p>
+        <div class="acts fade" style="--d:3">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=R32F9PK" target="_blank" rel="noopener" data-mag>Get directions <span class="ar">→</span></a>
+          <a class="btn line" href="tel:+353578678821">Call the shop</a>
+          <a class="btn line" href="https://www.instagram.com/gentlemensbarbersportlaoise/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <a class="g fade" style="--d:4" href="https://www.google.com/search?q=Gentlemen%27s+Barbers+Portlaoise+Reviews" target="_blank" rel="noopener"><b>★ 4.7</b><span>Google reviews<br>out of 5 ↗</span></a>
+      </div>
+      <div class="rv">
+        <div class="hours fade">
+          <h3>Walk-in hours</h3>
+          <ul id="hours"></ul>
+          <p class="live" id="live"></p>
+          <p class="note">These are our usual walk-in hours. Each barber manages their own appointments, so availability may run beyond these times. Check your barber's booking page for their latest slots.</p>
+        </div>
+      </div>
+    </div>
+    <div class="map rv">
+      <iframe title="Map to Gentlemen's Barbers, Pepper's Lane, Portlaoise" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pepper%27s%20Lane%2C%20Portlaoise%20R32%20F9PK&z=17&output=embed"></iframe>
+      <div class="pin"><b>Gentlemen's Barbers</b><i></i><u></u></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="head rv">
+      <h2 class="disp"><span class="ln"><span>No</span></span><span class="ln" style="--d:1"><span><span class="it">confusion.</span></span></span></h2>
+      <p class="fade" style="--d:2">Quick answers to the questions we get asked the most.</p>
+    </div>
+    <div id="faqList"></div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="rv">
+      <span class="kick fade" style="justify-content:center">Need a trim?</span>
+      <h2 class="disp" style="margin-top:22px"><span class="ln"><span>Get yourself</span></span><span class="ln" style="--d:1"><span>in the <span class="it">chair.</span></span></span></h2>
+      <p class="fade" style="--d:2">Choose your barber and book straight in with them. Got a barber in mind? Check their schedule and book ahead to avoid disappointment.</p>
+      <div class="acts fade" style="--d:3"><a class="btn k" href="#crew" data-mag>Choose a barber <span class="ar">→</span></a><a class="btn line" href="tel:+353578678821">Call the shop</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="badge"><img src="images/footer.webp" alt="Gentlemen's Barbers badge"></div>
+  <div class="fr">
+    <div class="big">Gentlemen's<br><span class="it">Barbers.</span></div>
+    <div class="links"><a href="tel:+353578678821">057 867 8821</a><a href="https://www.instagram.com/gentlemensbarbersportlaoise/" target="_blank" rel="noopener">@gentlemensbarbersportlaoise</a><a href="https://www.google.com/maps/dir/?api=1&destination=R32F9PK" target="_blank" rel="noopener">3 Pepper's Ln, Portlaoise</a></div>
+  </div>
+  <div class="legal"><span>© <span id="yr"></span> Gentlemen's Barbers</span><span>Portlaoise · Co. Laois</span><a href="#top" style="text-decoration:none">Back to top ↑</a></div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const IMG="";
+const BARBERS=[
+  {n:"Kevin",ig:"kevzdabarber",img:"images/kevin.webp",book:"https://book.squareup.com/appointments/c1h7p7lusruzsp/location/LB9GE7SEY17QH"},
+  {n:"OD",ig:"_odcutz_",img:"images/od.webp",book:"https://www.fresha.com/book-now/odcutz-nkcexk0s/services?lid=2696245&eid=4756976&share=true&pId=2609407"},
+  {n:"Mark",ig:"markdelaney.hair",img:"images/mark.webp",book:"https://www.fresha.com/book-now/mark-delaney-hair-fbcimyr2/services?lid=3135017&eid=5464740&share=true&pId=3033240"},
+  {n:"Filip",ig:"filipswiecki.hair",img:"images/filip.webp",book:"https://www.fresha.com/book-now/filipswieckihair-pcixtj6v/all-offer?share=true&pId=3029221"},
+  {n:"Ameen",ig:"ameencutz_5",img:"images/ameen.webp",book:"https://ameenchehadeh.setmore.com/"}
+];
+const FAQ=[
+  ["How do I book?","Pick your barber, then use the booking button on their card."],
+  ["Do you take walk-ins?","Walk-in availability can vary by barber. If you have someone in mind, check their schedule, book ahead where possible, and confirm directly with them before dropping in."],
+  ["Not sure who to book with?","Have a look through the latest work and go with the style you like."],
+  ["Need to change an appointment?","Send the barber you booked with a message and they will sort you out."]
+];
+// walk-in hours, minutes from midnight; Sun=0 … Sat=6
+const HOURS={0:[600,1080],1:null,2:null,3:[570,1110],4:[570,1110],5:[570,1110],6:[570,1110]};
+
+const isMob=matchMedia("(max-width:900px)").matches, reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const $=id=>document.getElementById(id);
+
+/* smooth scroll */
+let lenis=null;
+if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
+function goTo(sel){const el=document.querySelector(sel);if(!el)return;lenis?lenis.scrollTo(el,{offset:0,duration:1.6}):el.scrollIntoView({behavior:"smooth"})}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();goTo(a.getAttribute("href"))}));
+
+/* loader */
+let n=0;const lnEl=$("ln");
+const li=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));lnEl.textContent=String(n).padStart(2,"0");if(n>=100){clearInterval(li);setTimeout(()=>{$("loader").classList.add("out");document.querySelectorAll(".hero .fade, .hero .txt").forEach(e=>e.classList.add("in"));document.querySelector(".hero").classList.add("in");window.HERO_IN=true},250)}},45);
+
+/* custom cursor + magnetic buttons */
+const cur=$("cur");let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY});
+(function cl(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx-7}px,${cy-7}px)`;requestAnimationFrame(cl)})();
+cur.style.left="0";cur.style.top="0";cur.style.translate="0 0";
+document.addEventListener("pointerover",e=>{if(e.target.closest("a,button,.card"))cur.classList.add("big")});
+document.addEventListener("pointerout",e=>{if(e.target.closest("a,button,.card"))cur.classList.remove("big")});
+if(!isMob)document.querySelectorAll("[data-mag]").forEach(b=>{
+  b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+  b.addEventListener("pointerleave",()=>{b.style.transform="";b.style.transition="transform .6s cubic-bezier(.16,1,.3,1),background .3s,color .3s";setTimeout(()=>b.style.transition="",600)});
+});
+
+/* tilt cards */
+if(!isMob)document.querySelectorAll("[data-tilt]").forEach(c=>{
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(10px)`;c.style.transition="transform .1s"});
+  c.addEventListener("pointerleave",()=>{c.style.transform="";c.style.transition=""});
+});
+
+/* reveal on view */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+
+/* count-up stats */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,to=+el.dataset.count,dec=+(el.dataset.dec||0);const t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/1400),v=to*(1-Math.pow(1-k,3));el.textContent=v.toFixed(dec);if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
+
+/* strips */
+const s1=["Book direct with your barber","Five barbers","Portlaoise","Walk-ins & appointments","Pepper's Lane"];
+const s2=["The haircut you deserve","See their work","Get booked","Gentlemen's Barbers"];
+const fill=(el,arr)=>{el.innerHTML=[...arr,...arr,...arr].map(w=>`<span>${w}<i></i></span>`).join("")};
+fill($("tr1"),s1);fill($("tr2"),s2);
+
+/* reveal words */
+(()=>{const h=$("rwords");const walk=node=>[...node.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.appendChild(document.createTextNode(w));return}const s=document.createElement("span");s.className="w";s.textContent=w;f.appendChild(s)});c.replaceWith(f)}else walk(c)});walk(h)})();
+const words=[...document.querySelectorAll("#rwords .w")];
+
+/* crew ring */
+const ring=$("ring"),NB=BARBERS.length,STEP=360/NB;
+const CW=isMob?Math.min(250,innerWidth*.62):300;
+const RAD=Math.round((CW/2)/Math.tan(Math.PI/NB))+(isMob?70:140);
+ring.style.setProperty("--cw",CW+"px");
+ring.innerHTML=BARBERS.map((b,i)=>`<div class="card" data-i="${i}" style="transform:rotateY(${i*STEP}deg) translateZ(${RAD}px)" role="button" tabindex="0" aria-label="Book with ${b.n}"><img src="${IMG+b.img}" alt="${b.n}, barber at Gentlemen's Barbers" loading="lazy"><span class="ix">0${i+1}</span><span class="nm">${b.n}</span></div>`).join("");
+$("cdots").innerHTML=BARBERS.map(()=>"<i></i>").join("");
+const cards=[...ring.children],cdots=[...$("cdots").children];
+let active=-1;
+function setActive(i){if(i===active)return;active=i;const b=BARBERS[i];
+  $("whoName").textContent=b.n;$("whoName").animate([{transform:"translateY(100%)"},{transform:"none"}],{duration:600,easing:"cubic-bezier(.16,1,.3,1)"});
+  $("whoIg").textContent="@"+b.ig;$("whoIg").href="https://www.instagram.com/"+b.ig+"/";
+  $("whoBook").href=b.book;$("whoBook").innerHTML=`Book in with ${b.n} <span class="ar">→</span>`;
+  cards.forEach((c,j)=>c.classList.toggle("on",j===i));cdots.forEach((d,j)=>d.classList.toggle("on",j===i));}
+function crewTo(i){const s=$("crew"),top=s.offsetTop,len=s.offsetHeight-innerHeight;const y=top+len*(i/(NB-1));lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:"smooth"})}
+cards.forEach(c=>{const go=()=>{const i=+c.dataset.i;if(i===active)window.open(BARBERS[i].book,"_blank","noopener");else crewTo(i)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
+$("prev").addEventListener("click",()=>crewTo(Math.max(0,active-1)));
+$("next").addEventListener("click",()=>crewTo(Math.min(NB-1,active+1)));
+
+/* scroll-driven everything */
+const hdr=$("hdr");let lastY=0;
+function onScroll(){
+  const y=scrollY;
+  hdr.classList.toggle("solid",y>40);
+  hdr.classList.toggle("hide",y>lastY&&y>innerHeight*1.2);lastY=y;
+  // strips
+  $("tr1").style.transform=`translateX(${-(y*.5)%1600}px)`;$("tr2").style.transform=`translateX(${-1600+((y*.4)%1600)}px)`;
+  // reveal
+  const rv=$("reveal"),rr=rv.getBoundingClientRect(),rl=rv.offsetHeight-innerHeight;
+  const rp=Math.min(1,Math.max(0,-rr.top/rl));const e=1-Math.pow(1-Math.min(1,rp/.6),3);
+  $("frame").style.clipPath=`inset(${22*(1-e)}% ${30*(1-e)}% ${22*(1-e)}% ${30*(1-e)}% round ${28*(1-e)}px)`;
+  $("frame").style.setProperty("--o",e.toFixed(3));
+  $("heroImg").style.transform=`scale(${(1.25-.25*e).toFixed(4)})`;
+  const lit=Math.round(Math.max(0,(rp-.45)/.4)*words.length);words.forEach((w,i)=>w.classList.toggle("lit",i<lit));
+  // services giant text
+  const sv=$("services").getBoundingClientRect();$("big1").style.transform=`translateX(${(sv.top*.35-80).toFixed(1)}px)`;
+  // crew ring
+  const cr=$("crew"),crr=cr.getBoundingClientRect(),cl=cr.offsetHeight-innerHeight;
+  const cp=Math.min(1,Math.max(0,-crr.top/cl));
+  // dwell on each barber: turn quickly between cards, pause on each one
+  const raw=cp*(NB-1),ci=Math.floor(raw),fr=raw-ci,sm=Math.min(1,Math.max(0,(fr-.3)/.4)),snap=Math.min(NB-1,ci+sm*sm*(3-2*sm));
+  const ang=-snap*STEP;
+  ring.style.transform=`translateZ(${-RAD}px) rotateY(${ang}deg)`;
+  cards.forEach((c,i)=>{let rel=((i*STEP+ang)%360+540)%360-180;const f=Math.cos(rel*Math.PI/180);c.style.opacity=(.25+.75*Math.max(0,f)).toFixed(3);c.style.filter=`grayscale(${(1-Math.max(0,f))*0.9}) brightness(${.55+.45*Math.max(0,f)})`});
+  setActive(Math.round(snap));
+  window.HERO_P=Math.min(1,y/innerHeight);
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+
+/* FAQ */
+$("faqList").innerHTML=FAQ.map((q,i)=>`<div class="q rv fade" style="--d:${i}"><button aria-expanded="false" aria-controls="qa${i}"><span>${q[0]}</span><span class="pm">+</span></button><div class="a" id="qa${i}" role="region"><div><p>${q[1]}</p></div></div></div>`).join("");
+document.querySelectorAll("#faqList .q").forEach(q=>{io.observe(q);q.querySelector("button").addEventListener("click",()=>{const on=q.classList.toggle("on");q.querySelector("button").setAttribute("aria-expanded",on)})});
+
+/* hours */
+const DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const t24=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function hours(){
+  const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Dublin",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value,wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[g("weekday")],mins=(+g("hour")%24)*60+ +g("minute");
+  const h=HOURS[wd],open=h&&mins>=h[0]&&mins<h[1];let nx;for(let i=1;i<=7;i++){const d=(wd+i)%7;if(HOURS[d]){nx={d,i};break}}
+  $("dot").classList.toggle("on",!!open);
+  $("openTxt").textContent=open?`Open · till ${t24(h[1])}`:(h&&mins<h[0]?`Opens ${t24(h[0])}`:`Closed · back ${nx.i===1?"tomorrow":DAYS[nx.d].slice(0,3)}`);
+  $("live").textContent=open?`Open today until ${t24(h[1])}.`:(h&&mins<h[0]?`Opening today at ${t24(h[0])}.`:`Back ${nx.i===1?"tomorrow":"on "+DAYS[nx.d]} at ${t24(HOURS[nx.d][0])}.`);
+  $("hours").innerHTML=[3,4,5,6,0,1,2].map(d=>`<li class="${d===wd?"today":""} ${HOURS[d]?"":"closed"}"><span>${DAYS[d]}</span><span>${HOURS[d]?t24(HOURS[d][0])+" – "+t24(HOURS[d][1]):"Closed"}</span></li>`).join("");
+}
+hours();setInterval(hours,60000);
+$("yr").textContent=new Date().getFullYear();
+</script>
+
+<!-- 3D: the shop badge as a spinning gold medallion with orbiting rings -->
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+const isMob=matchMedia("(max-width:900px)").matches;
+const cv=document.getElementById("gl");
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,isMob?1.5:2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,12);
+
+const tl=new THREE.TextureLoader();tl.setCrossOrigin("anonymous");
+const logo=tl.load("images/footer.webp");logo.colorSpace=THREE.SRGBColorSpace;logo.anisotropy=8;
+const face=new THREE.MeshPhysicalMaterial({map:logo,metalness:.45,roughness:.32,clearcoat:1,clearcoatRoughness:.08});
+const gold=new THREE.MeshPhysicalMaterial({color:0xffd400,metalness:1,roughness:.2,clearcoat:1,clearcoatRoughness:.1});
+const chrome=new THREE.MeshPhysicalMaterial({color:0xf2f2f2,metalness:1,roughness:.12});
+
+const medal=new THREE.Group();
+const coin=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.3,160,1),[gold,face,face]);coin.rotation.x=Math.PI/2;medal.add(coin);
+[.15,-.15].forEach(z=>{const r=new THREE.Mesh(new THREE.TorusGeometry(1.71,.055,24,160),gold);r.position.z=z;medal.add(r)});
+// reeded edge
+for(let i=0;i<120;i++){const a=i/120*Math.PI*2;const b=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,.24),gold);b.position.set(Math.cos(a)*1.735,Math.sin(a)*1.735,0);b.rotation.z=a;medal.add(b)}
+const holder=new THREE.Group();holder.add(medal);scene.add(holder);
+
+// orbit rings
+const ringA=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,16,200),gold);
+const ringB=new THREE.Mesh(new THREE.TorusGeometry(3.05,.01,16,200),chrome);
+const ringC=new THREE.Mesh(new THREE.TorusGeometry(3.5,.006,16,200),new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.35}));
+const orbit=new THREE.Group();orbit.add(ringA,ringB,ringC);scene.add(orbit);
+// little moons riding the rings
+const moon1=new THREE.Mesh(new THREE.SphereGeometry(.09,24,16),gold);const moon2=new THREE.Mesh(new THREE.SphereGeometry(.06,24,16),chrome);orbit.add(moon1,moon2);
+
+// dust
+const PN=isMob?160:320,pg=new THREE.BufferGeometry(),pos=new Float32Array(PN*3);
+for(let i=0;i<PN;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=(Math.random()-.5)*10;pos[i*3+2]=(Math.random()-.5)*6}
+pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffe680,size:.03,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
+
+const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(5,5,8);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffd400,3);rim.position.set(-6,-3,-2);scene.add(rim);
+
+const base=isMob?{x:0,y:1.55,s:.62}:{x:2.6,y:.35,s:1};
+let mx=0,my=0,sx=0,sy=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+size();addEventListener("resize",size);
+const clock=new THREE.Clock();let intro=0,lastP=0,spin=0;
+(function tick(){
+  requestAnimationFrame(tick);
+  const p=window.HERO_P||0;if(p>=1)return;
+  const t=clock.getElapsedTime();if(window.HERO_IN)intro=Math.min(1,intro+.014);
+  const k=1-Math.pow(1-intro,3);
+  sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+  const vel=Math.abs(p-lastP);lastP=p;spin+=.006+vel*1.6;
+  medal.rotation.y=spin*2.2+(1-k)*6;
+  holder.rotation.x=sy*.5+.12;holder.rotation.z=-sx*.25;
+  holder.position.set(base.x+sx*.4,base.y+Math.sin(t*.9)*.12-sy*.3+p*2.2,0);
+  holder.scale.setScalar(base.s*(.4+.6*k)*(1-p*.25));
+  orbit.position.copy(holder.position);orbit.scale.copy(holder.scale);
+  orbit.rotation.set(1.15+sy*.3,sx*.4,t*.25);
+  ringB.rotation.x=.4;ringC.rotation.y=.5+t*.1;
+  moon1.position.set(Math.cos(t*.9)*2.55,Math.sin(t*.9)*2.55,0);moon2.position.set(Math.cos(-t*.6+2)*3.05,0,Math.sin(-t*.6+2)*3.05);
+  const a=pg.attributes.position.array;for(let i=0;i<PN;i++){a[i*3+1]+=.003+(i%5)*.0008;if(a[i*3+1]>5)a[i*3+1]=-5}pg.attributes.position.needsUpdate=true;
+  R.render(scene,cam);
+})();
+</script>
+</body>
+</html>
