@@ -52,16 +52,12 @@ img{display:block;max-width:100%}
 .cur.big{width:70px;height:70px}
 @media (hover:none){.cur{display:none}}
 
-/* loader */
-.loader{position:fixed;inset:0;z-index:250;background:var(--y);color:var(--k);display:flex;flex-direction:column;justify-content:space-between;padding:4vw;transition:transform 1.1s var(--ease)}
-.loader.out{transform:translateY(-100%)}
-.loader .top{display:flex;justify-content:space-between;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
-.loader .n{font-family:var(--disp);font-size:clamp(120px,24vw,380px);line-height:.8}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 3.4vw;transition:background .4s,padding .4s,transform .5s var(--ease)}
 header.solid{background:rgba(10,10,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:12px 3.4vw}
 header.hide{transform:translateY(-110%)}
+@media (hover:none),(max-width:900px){header.solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,10,10,.94)}}
 .logo img{height:40px;width:auto}
 .nav{display:flex;gap:6px;align-items:center}
 .nav a.l{text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px;position:relative}
@@ -157,6 +153,8 @@ header.hide{transform:translateY(-110%)}
 .card{position:absolute;left:calc(var(--cw)/-2);top:0;width:var(--cw);height:100%;border-radius:26px;overflow:hidden;background:#222;transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,0) 45%,rgba(10,10,10,.85));pointer-events:none}
+.card .dim{position:absolute;inset:0;background:#0a0a0a;opacity:0;pointer-events:none;z-index:1;will-change:opacity}
+.card{will-change:opacity}
 .card .nm{position:absolute;left:22px;bottom:20px;z-index:2;font-family:var(--disp);font-size:46px;line-height:1;text-transform:uppercase}
 .card .ix{position:absolute;right:20px;top:18px;z-index:2;font-family:var(--disp);font-size:20px;color:var(--y)}
 .card.on img{transform:scale(1.06)}
@@ -272,10 +270,6 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:20
 <body>
 <div class="cur" id="cur"></div>
 
-<div class="loader" id="loader">
-  <div class="top"><span>Gentlemen's Barbers</span><span>Portlaoise</span></div>
-  <div class="n" id="ln">00</div>
-</div>
 
 <header id="hdr">
   <a href="#top" class="logo" aria-label="Gentlemen's Barbers home"><img src="images/navbar.webp" alt="Gentlemen's Barbers"></a>
@@ -349,12 +343,12 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:20
       </div>
       <div class="stage3d"><div class="ring" id="ring"></div></div>
       <div class="info">
-        <div class="who"><span class="disp"><span id="whoName">Kevin</span></span><a class="h" id="whoIg" href="#" target="_blank" rel="noopener">@kevzdabarber</a></div>
+        <div class="who"><span class="disp"><span id="whoName">Ameen</span></span><a class="h" id="whoIg" href="https://www.instagram.com/ameencutz_5/" target="_blank" rel="noopener">@ameencutz_5</a></div>
         <div class="ctrl">
           <div class="dots" id="cdots"></div>
           <button class="arrow" id="prev" aria-label="Previous barber">←</button>
           <button class="arrow" id="next" aria-label="Next barber">→</button>
-          <a class="btn" id="whoBook" href="#" target="_blank" rel="noopener" data-mag>Book in with Kevin <span class="ar">→</span></a>
+          <a class="btn" id="whoBook" href="https://ameenchehadeh.setmore.com/" target="_blank" rel="noopener" data-mag>Book in with Ameen <span class="ar">→</span></a>
         </div>
       </div>
     </div>
@@ -422,11 +416,11 @@ footer .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:20
 <script>
 const IMG="";
 const BARBERS=[
+  {n:"Ameen",ig:"ameencutz_5",img:"images/ameen.webp",book:"https://ameenchehadeh.setmore.com/"},
   {n:"Kevin",ig:"kevzdabarber",img:"images/kevin.webp",book:"https://book.squareup.com/appointments/c1h7p7lusruzsp/location/LB9GE7SEY17QH"},
   {n:"OD",ig:"_odcutz_",img:"images/od.webp",book:"https://www.fresha.com/book-now/odcutz-nkcexk0s/services?lid=2696245&eid=4756976&share=true&pId=2609407"},
   {n:"Mark",ig:"markdelaney.hair",img:"images/mark.webp",book:"https://www.fresha.com/book-now/mark-delaney-hair-fbcimyr2/services?lid=3135017&eid=5464740&share=true&pId=3033240"},
-  {n:"Filip",ig:"filipswiecki.hair",img:"images/filip.webp",book:"https://www.fresha.com/book-now/filipswieckihair-pcixtj6v/all-offer?share=true&pId=3029221"},
-  {n:"Ameen",ig:"ameencutz_5",img:"images/ameen.webp",book:"https://ameenchehadeh.setmore.com/"}
+  {n:"Filip",ig:"filipswiecki.hair",img:"images/filip.webp",book:"https://www.fresha.com/book-now/filipswieckihair-pcixtj6v/all-offer?share=true&pId=3029221"}
 ];
 const FAQ=[
   ["How do I book?","Pick your barber, then use the booking button on their card."],
@@ -437,24 +431,25 @@ const FAQ=[
 // walk-in hours, minutes from midnight; Sun=0 … Sat=6
 const HOURS={0:[600,1080],1:null,2:null,3:[570,1110],4:[570,1110],5:[570,1110],6:[570,1110]};
 
-const isMob=matchMedia("(max-width:900px)").matches, reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const isMob=matchMedia("(max-width:900px)").matches, reduce=matchMedia("(prefers-reduced-motion:reduce)").matches, touch=matchMedia("(hover:none) and (pointer:coarse)").matches;
+/* stable viewport height: phone address bars change innerHeight while scrolling, which made pinned sections jump */
+let VH=innerHeight,VW=innerWidth;
 const $=id=>document.getElementById(id);
 
 /* smooth scroll */
 let lenis=null;
-if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
+if(window.Lenis&&!reduce&&!touch){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
 function goTo(sel){const el=document.querySelector(sel);if(!el)return;lenis?lenis.scrollTo(el,{offset:0,duration:1.6}):el.scrollIntoView({behavior:"smooth"})}
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();goTo(a.getAttribute("href"))}));
 
-/* loader */
-let n=0;const lnEl=$("ln");
-const li=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*9));lnEl.textContent=String(n).padStart(2,"0");if(n>=100){clearInterval(li);setTimeout(()=>{$("loader").classList.add("out");document.querySelectorAll(".hero .fade, .hero .txt").forEach(e=>e.classList.add("in"));document.querySelector(".hero").classList.add("in");window.HERO_IN=true},250)}},45);
+/* hero in straight away (no loading screen) */
+setTimeout(()=>{document.querySelectorAll(".hero .fade, .hero .txt").forEach(e=>e.classList.add("in"));document.querySelector(".hero").classList.add("in");window.HERO_IN=true},40);
 
 /* custom cursor + magnetic buttons */
 const cur=$("cur");let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
 addEventListener("pointermove",e=>{tx=e.clientX;ty=e.clientY});
-(function cl(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx-7}px,${cy-7}px)`;requestAnimationFrame(cl)})();
-cur.style.left="0";cur.style.top="0";cur.style.translate="0 0";
+if(!touch){(function cl(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx-7}px,${cy-7}px)`;requestAnimationFrame(cl)})()}else cur.remove();
+if(!touch){cur.style.left="0";cur.style.top="0";cur.style.translate="0 0";}
 document.addEventListener("pointerover",e=>{if(e.target.closest("a,button,.card"))cur.classList.add("big")});
 document.addEventListener("pointerout",e=>{if(e.target.closest("a,button,.card"))cur.classList.remove("big")});
 if(!isMob)document.querySelectorAll("[data-mag]").forEach(b=>{
@@ -492,7 +487,7 @@ const ring=$("ring"),NB=BARBERS.length,STEP=360/NB;
 const CW=isMob?Math.min(250,innerWidth*.62):300;
 const RAD=Math.round((CW/2)/Math.tan(Math.PI/NB))+(isMob?70:140);
 ring.style.setProperty("--cw",CW+"px");
-ring.innerHTML=BARBERS.map((b,i)=>`<div class="card" data-i="${i}" style="transform:rotateY(${i*STEP}deg) translateZ(${RAD}px)" role="button" tabindex="0" aria-label="Book with ${b.n}"><img src="${IMG+b.img}" alt="${b.n}, barber at Gentlemen's Barbers" loading="lazy"><span class="ix">0${i+1}</span><span class="nm">${b.n}</span></div>`).join("");
+ring.innerHTML=BARBERS.map((b,i)=>`<div class="card" data-i="${i}" style="transform:rotateY(${i*STEP}deg) translateZ(${RAD}px)" role="button" tabindex="0" aria-label="Book with ${b.n}"><img src="${IMG+b.img}" alt="${b.n}, barber at Gentlemen's Barbers" loading="lazy" decoding="async"><i class="dim"></i><span class="ix">0${i+1}</span><span class="nm">${b.n}</span></div>`).join("");
 $("cdots").innerHTML=BARBERS.map(()=>"<i></i>").join("");
 const cards=[...ring.children],cdots=[...$("cdots").children];
 let active=-1;
@@ -501,40 +496,48 @@ function setActive(i){if(i===active)return;active=i;const b=BARBERS[i];
   $("whoIg").textContent="@"+b.ig;$("whoIg").href="https://www.instagram.com/"+b.ig+"/";
   $("whoBook").href=b.book;$("whoBook").innerHTML=`Book in with ${b.n} <span class="ar">→</span>`;
   cards.forEach((c,j)=>c.classList.toggle("on",j===i));cdots.forEach((d,j)=>d.classList.toggle("on",j===i));}
-function crewTo(i){const s=$("crew"),top=s.offsetTop,len=s.offsetHeight-innerHeight;const y=top+len*(i/(NB-1));lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:"smooth"})}
+function crewTo(i){const s=$("crew"),top=s.offsetTop,len=s.offsetHeight-VH;const y=top+len*(i/(NB-1));lenis?lenis.scrollTo(y,{duration:1.2}):scrollTo({top:y,behavior:"smooth"})}
 cards.forEach(c=>{const go=()=>{const i=+c.dataset.i;if(i===active)window.open(BARBERS[i].book,"_blank","noopener");else crewTo(i)};c.addEventListener("click",go);c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})});
 $("prev").addEventListener("click",()=>crewTo(Math.max(0,active-1)));
 $("next").addEventListener("click",()=>crewTo(Math.min(NB-1,active+1)));
 
-/* scroll-driven everything */
-const hdr=$("hdr");let lastY=0;
-function onScroll(){
-  const y=scrollY;
-  hdr.classList.toggle("solid",y>40);
-  hdr.classList.toggle("hide",y>lastY&&y>innerHeight*1.2);lastY=y;
-  // strips
-  $("tr1").style.transform=`translateX(${-(y*.5)%1600}px)`;$("tr2").style.transform=`translateX(${-1600+((y*.4)%1600)}px)`;
-  // reveal
-  const rv=$("reveal"),rr=rv.getBoundingClientRect(),rl=rv.offsetHeight-innerHeight;
-  const rp=Math.min(1,Math.max(0,-rr.top/rl));const e=1-Math.pow(1-Math.min(1,rp/.6),3);
-  $("frame").style.clipPath=`inset(${22*(1-e)}% ${30*(1-e)}% ${22*(1-e)}% ${30*(1-e)}% round ${28*(1-e)}px)`;
-  $("frame").style.setProperty("--o",e.toFixed(3));
-  $("heroImg").style.transform=`scale(${(1.25-.25*e).toFixed(4)})`;
-  const lit=Math.round(Math.max(0,(rp-.45)/.4)*words.length);words.forEach((w,i)=>w.classList.toggle("lit",i<lit));
-  // services giant text
-  const sv=$("services").getBoundingClientRect();$("big1").style.transform=`translateX(${(sv.top*.35-80).toFixed(1)}px)`;
-  // crew ring
-  const cr=$("crew"),crr=cr.getBoundingClientRect(),cl=cr.offsetHeight-innerHeight;
-  const cp=Math.min(1,Math.max(0,-crr.top/cl));
-  // dwell on each barber: turn quickly between cards, pause on each one
-  const raw=cp*(NB-1),ci=Math.floor(raw),fr=raw-ci,sm=Math.min(1,Math.max(0,(fr-.3)/.4)),snap=Math.min(NB-1,ci+sm*sm*(3-2*sm));
-  const ang=-snap*STEP;
-  ring.style.transform=`translateZ(${-RAD}px) rotateY(${ang}deg)`;
-  cards.forEach((c,i)=>{let rel=((i*STEP+ang)%360+540)%360-180;const f=Math.cos(rel*Math.PI/180);c.style.opacity=(.25+.75*Math.max(0,f)).toFixed(3);c.style.filter=`grayscale(${(1-Math.max(0,f))*0.9}) brightness(${.55+.45*Math.max(0,f)})`});
-  setActive(Math.round(snap));
-  window.HERO_P=Math.min(1,y/innerHeight);
+/* scroll-driven everything: batched into one animation frame, measure once, only touch what is on screen */
+const hdr=$("hdr"),tr1=$("tr1"),tr2=$("tr2"),rvEl=$("reveal"),frame=$("frame"),heroImg=$("heroImg"),svEl=$("services"),big1=$("big1"),crEl=$("crew");
+const dims=cards.map(c=>c.querySelector(".dim"));
+let lastY=0,ticking=false,geo={};
+function measure(){const sy=scrollY;
+  geo.rvTop=rvEl.getBoundingClientRect().top+sy;geo.rvLen=rvEl.offsetHeight-VH;
+  geo.svTop=svEl.getBoundingClientRect().top+sy;geo.svH=svEl.offsetHeight;
+  geo.crTop=crEl.getBoundingClientRect().top+sy;geo.crLen=crEl.offsetHeight-VH;}
+let lastClip="",lastRing="",lastLit=-1,hdrSolid=null,hdrHide=false;
+function update(){
+  ticking=false;const y=scrollY;
+  const solid=y>40;let hide=hdrHide;if(y>lastY+2&&y>VH*1.2)hide=true;else if(y<lastY-2)hide=false;lastY=y;
+  if(solid!==hdrSolid){hdr.classList.toggle("solid",solid);hdrSolid=solid}
+  if(hide!==hdrHide){hdr.classList.toggle("hide",hide);hdrHide=hide}
+  if(y<VH*2.2){tr1.style.transform=`translate3d(${-((y*.5)%1600).toFixed(1)}px,0,0)`;tr2.style.transform=`translate3d(${(-1600+((y*.4)%1600)).toFixed(1)}px,0,0)`}
+  if(y>geo.rvTop-VH&&y<geo.rvTop+geo.rvLen+VH){
+    const rp=Math.min(1,Math.max(0,(y-geo.rvTop)/geo.rvLen)),e=1-Math.pow(1-Math.min(1,rp/.6),3),q=1-e;
+    const clip=`inset(${(22*q).toFixed(2)}% ${(30*q).toFixed(2)}% ${(22*q).toFixed(2)}% ${(30*q).toFixed(2)}% round ${(28*q).toFixed(1)}px)`;
+    if(clip!==lastClip){frame.style.clipPath=clip;frame.style.setProperty("--o",e.toFixed(3));heroImg.style.transform=`scale(${(1.25-.25*e).toFixed(4)})`;lastClip=clip}
+    const lit=Math.round(Math.max(0,(rp-.45)/.4)*words.length);if(lit!==lastLit){words.forEach((w,i)=>w.classList.toggle("lit",i<lit));lastLit=lit}
+  }
+  const svT=geo.svTop-y;if(svT<VH&&svT>-geo.svH)big1.style.transform=`translate3d(${(svT*.35-80).toFixed(1)}px,0,0)`;
+  if(y>geo.crTop-VH&&y<geo.crTop+geo.crLen+VH){
+    const cp=Math.min(1,Math.max(0,(y-geo.crTop)/geo.crLen));
+    const raw=cp*(NB-1),ci=Math.floor(raw),fr=raw-ci,sm=Math.min(1,Math.max(0,(fr-.3)/.4)),snap=Math.min(NB-1,ci+sm*sm*(3-2*sm));
+    const ang=-snap*STEP,rt=`translate3d(0,0,${-RAD}px) rotateY(${ang.toFixed(2)}deg)`;
+    if(rt!==lastRing){ring.style.transform=rt;lastRing=rt;
+      cards.forEach((c,i)=>{const rel=((i*STEP+ang)%360+540)%360-180,f=Math.max(0,Math.cos(rel*Math.PI/180));c.style.opacity=(.3+.7*f).toFixed(3);dims[i].style.opacity=((1-f)*.55).toFixed(3)});
+      setActive(Math.round(snap));}
+  }
+  window.HERO_P=Math.min(1,y/VH);
 }
-addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",()=>{if(innerWidth!==VW||Math.abs(innerHeight-VH)>160){VW=innerWidth;VH=innerHeight;measure();onScroll()}});
+addEventListener("load",()=>{measure();onScroll()});
+measure();update();
 
 /* FAQ */
 $("faqList").innerHTML=FAQ.map((q,i)=>`<div class="q rv fade" style="--d:${i}"><button aria-expanded="false" aria-controls="qa${i}"><span>${q[0]}</span><span class="pm">+</span></button><div class="a" id="qa${i}" role="region"><div><p>${q[1]}</p></div></div></div>`).join("");
@@ -562,34 +565,36 @@ import * as THREE from "three";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 const isMob=matchMedia("(max-width:900px)").matches;
 const cv=document.getElementById("gl");
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,isMob?1.5:2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:!isMob,alpha:true,powerPreference:"high-performance"});
+R.setPixelRatio(Math.min(devicePixelRatio,isMob?1.25:2));R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
 const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,12);
 
 const tl=new THREE.TextureLoader();tl.setCrossOrigin("anonymous");
 const logo=tl.load("images/footer.webp");logo.colorSpace=THREE.SRGBColorSpace;logo.anisotropy=8;
-const face=new THREE.MeshPhysicalMaterial({map:logo,metalness:.45,roughness:.32,clearcoat:1,clearcoatRoughness:.08});
-const gold=new THREE.MeshPhysicalMaterial({color:0xffd400,metalness:1,roughness:.2,clearcoat:1,clearcoatRoughness:.1});
-const chrome=new THREE.MeshPhysicalMaterial({color:0xf2f2f2,metalness:1,roughness:.12});
+const M=isMob?THREE.MeshStandardMaterial:THREE.MeshPhysicalMaterial,cc=isMob?{}:{clearcoat:1,clearcoatRoughness:.08};
+const face=new M({map:logo,metalness:.45,roughness:.32,...cc});
+const gold=new M({color:0xffd400,metalness:1,roughness:.2,...cc});
+const chrome=new M({color:0xf2f2f2,metalness:1,roughness:.12});
 
 const medal=new THREE.Group();
-const coin=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.3,160,1),[gold,face,face]);coin.rotation.x=Math.PI/2;medal.add(coin);
-[.15,-.15].forEach(z=>{const r=new THREE.Mesh(new THREE.TorusGeometry(1.71,.055,24,160),gold);r.position.z=z;medal.add(r)});
+const SEG=isMob?72:160;const coin=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.3,SEG,1),[gold,face,face]);coin.rotation.x=Math.PI/2;medal.add(coin);
+[.15,-.15].forEach(z=>{const r=new THREE.Mesh(new THREE.TorusGeometry(1.71,.055,isMob?12:24,SEG),gold);r.position.z=z;medal.add(r)});
 // reeded edge
-for(let i=0;i<120;i++){const a=i/120*Math.PI*2;const b=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,.24),gold);b.position.set(Math.cos(a)*1.735,Math.sin(a)*1.735,0);b.rotation.z=a;medal.add(b)}
+{const NR=120,reed=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.035,.24),gold,NR),o=new THREE.Object3D();
+ for(let i=0;i<NR;i++){const a=i/NR*Math.PI*2;o.position.set(Math.cos(a)*1.735,Math.sin(a)*1.735,0);o.rotation.set(0,0,a);o.updateMatrix();reed.setMatrixAt(i,o.matrix)}medal.add(reed)}
 const holder=new THREE.Group();holder.add(medal);scene.add(holder);
 
 // orbit rings
-const ringA=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,16,200),gold);
-const ringB=new THREE.Mesh(new THREE.TorusGeometry(3.05,.01,16,200),chrome);
-const ringC=new THREE.Mesh(new THREE.TorusGeometry(3.5,.006,16,200),new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.35}));
+const RS=isMob?96:200;const ringA=new THREE.Mesh(new THREE.TorusGeometry(2.55,.018,8,RS),gold);
+const ringB=new THREE.Mesh(new THREE.TorusGeometry(3.05,.01,8,RS),chrome);
+const ringC=new THREE.Mesh(new THREE.TorusGeometry(3.5,.006,6,RS),new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.35}));
 const orbit=new THREE.Group();orbit.add(ringA,ringB,ringC);scene.add(orbit);
 // little moons riding the rings
 const moon1=new THREE.Mesh(new THREE.SphereGeometry(.09,24,16),gold);const moon2=new THREE.Mesh(new THREE.SphereGeometry(.06,24,16),chrome);orbit.add(moon1,moon2);
 
 // dust
-const PN=isMob?160:320,pg=new THREE.BufferGeometry(),pos=new Float32Array(PN*3);
+const PN=isMob?90:320,pg=new THREE.BufferGeometry(),pos=new Float32Array(PN*3);
 for(let i=0;i<PN;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=(Math.random()-.5)*10;pos[i*3+2]=(Math.random()-.5)*6}
 pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
 const dust=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffe680,size:.03,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(dust);
@@ -599,12 +604,12 @@ const rim=new THREE.DirectionalLight(0xffd400,3);rim.position.set(-6,-3,-2);scen
 
 const base=isMob?{x:0,y:1.55,s:.62}:{x:2.6,y:.35,s:1};
 let mx=0,my=0,sx=0,sy=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+let lw=0,lh=0;function size(){const w=cv.clientWidth,h=cv.clientHeight;if(lw&&w===lw&&Math.abs(h-lh)<160)return;lw=w;lh=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 size();addEventListener("resize",size);
 const clock=new THREE.Clock();let intro=0,lastP=0,spin=0;
 (function tick(){
   requestAnimationFrame(tick);
-  const p=window.HERO_P||0;if(p>=1)return;
+  const p=window.HERO_P||0;if(p>=1||document.hidden)return;
   const t=clock.getElapsedTime();if(window.HERO_IN)intro=Math.min(1,intro+.014);
   const k=1-Math.pow(1-intro,3);
   sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
